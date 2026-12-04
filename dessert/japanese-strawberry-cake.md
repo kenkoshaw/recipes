@@ -20,7 +20,8 @@ Japanese bakery-style strawberry shortcake: a light, fluffy sponge baked in a wa
 |------|--------|
 | Strawberries | 350g |
 | Caster sugar | 150g |
-| Cake flour | 100g |
+| Plain flour | 100g |
+| Cornflour | 9g |
 | Unsalted butter | 50g |
 | Icing sugar | 50g |
 | Gelatin powder (optional) | 2.5g |
@@ -32,7 +33,6 @@ Japanese bakery-style strawberry shortcake: a light, fluffy sponge baked in a wa
 
 | Ingredient | Grams |
 |------------|-------|
-| Cake flour | 75 |
 | Egg yolks, large | 4 (~70g) |
 | Egg whites, large | 4 (~120g) |
 | Caster sugar, for the meringue | 70 |
@@ -53,6 +53,13 @@ Japanese bakery-style strawberry shortcake: a light, fluffy sponge baked in a wa
 | Whole milk | 80 |
 | Unsalted butter | 50 |
 
+### Flour bowl (step 3)
+
+| Ingredient | Grams |
+|------------|-------|
+| Plain flour | 66 |
+| Cornflour | 9 |
+
 ## Method
 
 1. **Prep the tin** · 10 min
@@ -65,7 +72,7 @@ Japanese bakery-style strawberry shortcake: a light, fluffy sponge baked in a wa
 
 3. **Make the yolk batter** · 5 min
 
-   Sift the cake flour (**75g**) into the milk and butter and stir gently with a spatula until smooth. Stir in the 4 yolks (**~70g**) until evenly combined. Mix this by hand so the Kenwood bowl stays free for the whites.
+   Sift the flour bowl into the milk and butter and stir gently with a spatula until smooth. Stir in the 4 yolks (**~70g**) until evenly combined. Mix this by hand so the Kenwood bowl stays free for the whites.
 
 4. **Whip the whites** · 8 min
 
@@ -152,3 +159,4 @@ Japanese bakery-style strawberry shortcake: a light, fluffy sponge baked in a wa
 - 2026-10-18: Kenwood balloon whisk replaces the hand mixer for the whites and cream. Tin 20cm and oven 160°C (the source doesn't say fan or conventional).
 - 2026-10-18: grouped same-time ingredients into named bowls under Ingredients (Milk and butter bowl); steps refer to it by name. The syrup, cream and gelatin stay as single ingredients weighed at their step: gelatin sets and cream needs to stay cold, so neither can be combined hours ahead. Quantities unchanged.
 - 2026-10-18: cut step 1 down to the tin prep; the bowls and the prep named in each ingredient row are done before step 1. Steps renumbered where needed. Quantities unchanged.
+- 2026-12-04: cake flour isn't in the house, so cake flour (**75g**) → plain flour (**66g**) + cornflour (**9g**) in a new Flour bowl, about 2 tbsp (16g) cornflour per 125g. Not yet tried.

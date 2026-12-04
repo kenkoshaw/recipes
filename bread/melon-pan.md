@@ -19,7 +19,8 @@ Classic Japanese sweet bread: a soft enriched bun under a thin, crisp cookie (bi
 | Item | Amount |
 |------|--------|
 | Bread flour | 250g |
-| Cake flour | 250g |
+| Plain flour | 200g |
+| Cornflour | 50g |
 | Granulated sugar | 200g |
 | Unsalted butter | 100g |
 | Bicarbonate of soda | ~0.6g |
@@ -42,7 +43,8 @@ Classic Japanese sweet bread: a soft enriched bun under a thin, crisp cookie (bi
 | Ingredient | Grams |
 |------------|-------|
 | Bread flour, plus extra for dusting | 225 |
-| Cake flour (bread dough) | 3½ tbsp (25g) |
+| Plain flour (bread dough) | 22 |
+| Cornflour (bread dough) | 1 tsp (3g) |
 | Salt (Diamond Crystal kosher) | 1 tsp (3g) |
 | Granulated sugar (bread dough) | 3 tbsp (40g) |
 | Instant yeast | 1¼ tsp (4g) |
@@ -61,7 +63,8 @@ Classic Japanese sweet bread: a soft enriched bun under a thin, crisp cookie (bi
 
 | Ingredient | Grams |
 |------------|-------|
-| Cake flour (biscuit dough) | 200 |
+| Plain flour (biscuit dough) | 175 |
+| Cornflour (biscuit dough) | 25 |
 | Bicarbonate of soda | ⅛ tsp (~0.6g) |
 
 ## Method
@@ -164,3 +167,4 @@ Classic Japanese sweet bread: a soft enriched bun under a thin, crisp cookie (bi
 - 2026-10-18: removed the prep step; the bowls and the prep named in each ingredient row are done before step 1. Steps renumbered where needed. Quantities unchanged.
 - 2026-10-21: merged the bread wet jug into the Bread mixer bowl, since it goes in at the same time in step 1; dropped the hand-whisk of the dry ingredients, as the dough hook mixes them. Quantities unchanged.
 - 2026-10-23: biscuit dough's ½ tsp baking powder → ⅛ tsp (**~0.6g**) bicarbonate of soda plus ½ tsp (**2.5g**) lemon juice beaten into the egg, since baking powder isn't in the house (1 tsp baking powder ≈ ¼ tsp bicarb + an acid). Not yet tried.
+- 2026-12-04: cake flour isn't in the house, so swapped for plain flour + cornflour, about 2 tbsp (16g) cornflour per 125g: bread dough cake flour 3½ tbsp (**25g**) → plain flour (**22g**) + cornflour 1 tsp (**3g**); biscuit dough cake flour (**200g**) → plain flour (**175g**) + cornflour (**25g**). Not yet tried.
