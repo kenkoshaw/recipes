@@ -39,7 +39,7 @@ Tangzhong milk-bread dough with a brown sugar cinnamon swirl and cream cheese fr
 | Water (tangzhong) | 155 |
 | Bread flour (tangzhong) | ¼ cup (32g) |
 | Unsalted butter, cool room temperature, cut into 8 pieces (dough) | 8 tbsp (113g) |
-| Unsalted butter, room temperature (frosting) | 6 tbsp (84g) |
+| Unsalted butter, soft at room temperature (frosting) | 6 tbsp (84g) |
 | Full-fat cream cheese, cold (frosting) | 142 |
 | Icing sugar (frosting) | 120 |
 | Vanilla bean paste (frosting) | ½ tsp (~3g) |
@@ -125,7 +125,9 @@ Tangzhong milk-bread dough with a brown sugar cinnamon swirl and cream cheese fr
 
    While the rolls bake, wash and dry the Kenwood bowl and fit the K-beater.
 
-   Beat the cold cream cheese (**142g**) and 6 tbsp (**84g**) unsalted butter on low until combined. Add the icing sugar (**120g**) and keep beating on low until light and fluffy.
+   Beat 6 tbsp (**84g**) soft unsalted butter on its own until completely smooth, scraping down the sides. It should dent easily with a finger: cold butter stays in lumps.
+
+   Add the cold cream cheese (**142g**) and beat on low until just combined. Add the icing sugar (**120g**) and keep beating on low until light and fluffy.
 
    Mix in ½ tsp (**~3g**) vanilla bean paste and 1 tbsp (**15g**) double cream.
 
@@ -150,3 +152,4 @@ Tangzhong milk-bread dough with a brown sugar cinnamon swirl and cream cheese fr
 - 2026-11-04: tin 23×33cm → the 26×26cm square cake tin, the closest one in the kitchen (89% of the area, 9cm deep). Same 12 rolls in 3 rows of 4; bake may run up to 5 min longer, so the step leans on the 85°C internal temperature. Quantities unchanged.
 - 2026-11-04: salted butter → unsalted, since only unsalted is kept. Dough: 113g salted → 113g unsalted, salt ¾ tsp (~4.5g) → 1 tsp (**~6g**). Filling: 168g salted → 168g unsalted plus ½ tsp (**~2.5g**) fine sea salt. Added salt is ~1.5% of the butter's weight. Not yet tried.
 - 2026-11-04: light brown soft sugar → dark brown soft sugar (**150g**, same weight) in the filling, for a deeper toffee flavour. Not yet tried.
+- 2026-12-17: frosting now beats the soft butter smooth before the cream cheese goes in. Cold butter cubes didn't mix into the cream cheese with the K-beater.
