@@ -24,6 +24,7 @@ A lean 2.45kg joint, started hot for a crust, then roasted gently and taken out 
 | Sunflower oil | 50ml |
 | Dijon mustard | 50g |
 | Plain flour | 50g |
+| Dried thyme | ~1g |
 | Beef stock cubes | 1 |
 | Horseradish sauce (optional) | 1 jar |
 
@@ -44,6 +45,7 @@ A lean 2.45kg joint, started hot for a crust, then roasted gently and taken out 
 | Sunflower oil | 1 tbsp (~14g) |
 | Fine salt | 1 tbsp (~18g) |
 | Black pepper | 2 tsp (~4g) |
+| Dried thyme | 1 tsp (~1g) |
 
 ### Stock jug (step 5)
 
@@ -103,4 +105,4 @@ A lean 2.45kg joint, started hot for a crust, then roasted gently and taken out 
 - 2026-12-17: created for a 2.45kg lean joint. Oven times follow UK guides for topside: about 20–25 min per 500g in total at 160°C fan, with the first 20 min hot. Sized for 6 with leftover beef, as 1200g of potatoes is about what the 26cm tin holds in one layer. Potato, veg and gravy amounts are my estimates. Untried.
 - 2026-12-17: added a stand-in photo of a similar roast beef dinner (it shows a Yorkshire pudding, which this recipe does not make) until there is one of this dish. Photo by Lisa Baker on [Unsplash](https://unsplash.com/photos/VqTwBiaiSsk), free to use under the Unsplash licence. Quantities unchanged.
 - 2026-12-17: now beef and gravy only, renamed from Roast Beef with Roast Potatoes and Veg. Roast potatoes moved to their own recipe. Removed the carrots (**600g**), tenderstem broccoli (**400g**) and butter (**~20g**). Beef and gravy amounts unchanged. Servings 6 plus leftovers → 8, as the joint is about 300g raw per person.
-- 2026-12-17: removed the fresh thyme (4 sprigs, **~4g**) from the rub, as there is none in the kitchen. Nothing else changed.
+- 2026-12-17: fresh thyme in the rub (4 sprigs, **~4g**) → dried thyme 1 tsp (**~1g**), as there is no fresh thyme in the kitchen. Dried is stronger, so it needs less.
