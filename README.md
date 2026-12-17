@@ -43,6 +43,7 @@ Each timer then opens Shortcuts briefly; tap the back link at the top left to re
 - [Miso-Yoghurt Chicken Thighs with Crème Fraîche Miso Pasta](dinner/miso-yoghurt-chicken-thighs-with-creme-fraiche-miso-pasta.md) — charred miso-yoghurt thighs over a same-pan crème fraîche pasta
 - [Quick Peri Peri Marinade](dinner/quick-peri-peri-marinade.md) — for 1kg chicken or veg
 - [Rice Cooker Khao Man Gai](dinner/rice-cooker-khao-man-gai.md) — chicken cooked on seasoned rice, soy-oyster-miso sauce
+- [Roast Beef with Roast Potatoes and Veg](dinner/roast-beef-with-roast-potatoes-and-veg.md) — 2.45kg lean joint, hot start then 160°C fan, potatoes roast while it rests, pan gravy
 - [Sicilian Prawn and Tomato Spaghetti](dinner/sicilian-prawn-and-tomato-spaghetti.md) — anchovy toast on the side
 - [Swedish Meatballs](dinner/swedish-meatballs.md) — butter-basted, cream gravy, pomme purée, shop-bought lingonberry sauce and pickles
 - [Tori-jaga](dinner/tori-jaga.md) — soy-braised chicken and potato, no mirin/sake
