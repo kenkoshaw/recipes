@@ -5,6 +5,7 @@ source: own recipe
 servings: 6
 tags: [beef, roast, potatoes, gravy, sunday-lunch]
 last_made:
+thumbnail: ../images/roast-beef-with-roast-potatoes-and-veg/thumbnail.jpg
 ---
 
 # Roast Beef with Roast Potatoes and Veg
@@ -126,3 +127,4 @@ A lean 2.45kg joint, started hot for a crust, then roasted gently and taken out 
 ## Adjustment Log
 
 - 2026-12-17: created for a 2.45kg lean joint. Oven times follow UK guides for topside: about 20–25 min per 500g in total at 160°C fan, with the first 20 min hot. Sized for 6 with leftover beef, as 1200g of potatoes is about what the 26cm tin holds in one layer. Potato, veg and gravy amounts are my estimates. Untried.
+- 2026-12-17: added a stand-in photo of a similar roast beef dinner (it shows a Yorkshire pudding, which this recipe does not make) until there is one of this dish. Photo by Lisa Baker on [Unsplash](https://unsplash.com/photos/VqTwBiaiSsk), free to use under the Unsplash licence. Quantities unchanged.
