@@ -5,6 +5,7 @@ source: own recipe
 servings: 8
 tags: [cake, banana, caramel, baking]
 last_made:
+thumbnail: ../images/caramel-banana-cake/thumbnail.jpg
 ---
 
 # Caramel Banana Cake
@@ -124,3 +125,4 @@ A soft, dark banana cake made with one ripe banana. A quick homemade caramel doe
 ## Adjustment Log
 
 - 2026-12-15: initial entry, written with AI for one ripe banana, the 18cm round sponge tin and the Kenwood. Not yet tried, so the bake time is an estimate. Raised with bicarb (**3g**) plus lemon juice (**10g**), helped by the brown sugar and banana, in place of baking powder. Banana (**~110g** peeled) and eggs (**~100g**) are estimates.
+- 2026-12-17: added a stand-in photo of a similar banana bread until there is one of this cake. Photo by Wouter Supardi Salari on [Unsplash](https://unsplash.com/photos/7RzeewJzFUI), free to use under the Unsplash licence. Quantities unchanged.
