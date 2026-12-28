@@ -77,7 +77,7 @@ Quick storecupboard scones from Good Food magazine, two ways. Both use plain flo
 
 5. **Mix the dough** · 2 min
 
-   Take the bowl off the Kenwood. Make a well in the dry mix, pour in the milk mixture and combine it quickly with a cutlery knife. It will seem pretty wet at first.
+   Swap the K-beater for the dough hook. Make a well in the dry mix, pour in the milk mixture and mix on the lowest speed for 20–30 secs, stopping as soon as it comes together. It will seem pretty wet at first.
 
    Work quickly from here: the bicarbonate of soda starts reacting as soon as the milk goes in.
 
@@ -158,7 +158,7 @@ Quick storecupboard scones from Good Food magazine, two ways. Both use plain flo
 
 5. **Mix the dough** · 2 min
 
-   Take the bowl off the Kenwood. Make a well in the dry mix, pour in the buttermilk and combine it quickly with a cutlery knife into a soft, slightly sticky dough.
+   Swap the K-beater for the dough hook. Make a well in the dry mix, pour in the buttermilk and mix on the lowest speed for 20–30 secs, stopping as soon as it forms a soft, slightly sticky dough.
 
    If there are dry floury bits left, add a little more buttermilk, a splash at a time.
 
@@ -186,7 +186,7 @@ Quick storecupboard scones from Good Food magazine, two ways. Both use plain flo
 
 ## Tips
 
-- **Kenwood use**: the K-beater on low mixes the dry ingredients and rubs in the butter (steps 2–3). The wet mix and the folding stay by hand, since the source says scones are like soda bread and turn tough when over-handled.
+- **Kenwood use**: the K-beater on low mixes the dry ingredients and rubs in the butter (steps 2–3). The dough hook brings the wet mix together (step 5): keep it short, since the source says scones are like soda bread and turn tough when over-handled. The folding stays by hand.
 - **Tall scones**: pat the dough out a bit thicker than you think you should. A hot baking tray kick-starts the rise, and don't leave the dough sitting around (from the source).
 - **Cutter**: smooth-edged cutters cut more cleanly, giving a better rise (from the source).
 - **Sultanas**: for fruit scones, stir **85g** of plump sultanas in with the sugar (from the source).
@@ -202,3 +202,4 @@ Quick storecupboard scones from Good Food magazine, two ways. Both use plain flo
 - 2026-10-22: renamed to Scones with Jam and Clotted Cream and split into Classic and Buttermilk versions; Classic is unchanged. Buttermilk is adapted from BBC Good Food's buttermilk scones (350g self-raising flour, ½ tsp bicarbonate of soda, 85g butter, a 284ml carton of buttermilk, 220°C). Lemon juice and baking powder replaced by buttermilk and **~2.5g** bicarb, the buttermilk is used cold, the bake runs 10–12 min, and the substitute Tip moved to the Buttermilk version, scaled to 200ml. Not yet tried.
 - 2026-10-23: switched both versions to plain flour and bicarbonate of soda, since self-raising flour and baking powder aren't in the house. Self-raising flour is plain flour plus about 1–1¼ tsp baking powder per 100g, and 1 tsp baking powder is about ¼ tsp bicarb plus an acid. Classic: 350g self-raising flour + 1 tsp baking powder → 350g plain flour + **¾ tsp (~4g)** bicarb, with lemon juice raised from a squeeze to **1 tbsp (15g)** to sour the milk. Buttermilk: bicarb ½ → **¾ tsp (~4g)**, about the ratio Irish soda bread uses with buttermilk. Not yet tried; the rise may be a little lower than with self-raising flour.
 - 2026-11-01: time written as words now in numbers so the app makes a timer. Quantities unchanged.
+- 2026-12-28: the Kenwood dough hook on the lowest speed replaces the cutlery knife for mixing the dough (step 5, both versions). The 20–30 secs is an estimate, not from the source. Quantities unchanged.
