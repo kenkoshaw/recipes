@@ -177,15 +177,17 @@ input { font: inherit; color: inherit; }
 .step .content { flex: 1; min-width: 0; }
 .step h3 { margin: 7px 0 6px; font-size: 17px; font-weight: 600; display: flex; justify-content: space-between; gap: 10px; }
 .step h3 em { font-style: normal; font-weight: 400; color: var(--text-3); font-size: 14px; white-space: nowrap; padding-top: 2px; }
-.step .at { position: relative; display: inline-block; margin: -4px 0 2px; padding: 4px 0; cursor: pointer; color: var(--accent); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.step .at span { border-bottom: 1.5px dashed currentColor; }
-.step .at input { position: absolute; inset: -8px -16px -9px -8px; width: calc(100% + 24px); height: calc(100% + 17px); padding: 0; border: 0; opacity: 0; font-size: 16px; cursor: pointer; }
-.step .at:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.at { position: relative; display: inline-block; margin: -4px 0 2px; padding: 4px 0; cursor: pointer; color: var(--accent); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.at span { border-bottom: 1.5px dashed currentColor; }
+.at input { position: absolute; inset: -8px -16px -9px -8px; width: calc(100% + 24px); height: calc(100% + 17px); padding: 0; border: 0; opacity: 0; font-size: 16px; cursor: pointer; }
+.at:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .step.done .at { opacity: .45; }
 .start { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; padding: 14px 16px; margin-bottom: 18px; border-radius: 16px; background: var(--muted-surface); font-size: 15px; }
-.start label { flex: 1 1 200px; }
+.start > div { flex: 1; }
+.start .at { flex: none; margin: 0; padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); font-size: 17px; }
+.start .at span { border: 0; }
+.start .at input { inset: 0; width: 100%; height: 100%; }
 .start small { display: block; color: var(--text-2); font-size: 13px; margin-top: 2px; }
-.start input { height: 44px; padding: 0 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); font-size: 16px; }
 .step .timer { display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; border-radius: 7px; background: var(--muted-surface); color: var(--text); font-size: .92em; font-weight: 600; white-space: nowrap; vertical-align: baseline; font-variant-numeric: tabular-nums; }
 .step .timer svg { width: 14px; height: 14px; flex: none; }
 .step .timer.running { background: var(--accent-soft); color: var(--accent); }

@@ -357,8 +357,8 @@
           <div class="block-body">
             ${schedule ? `
               <div class="start">
-                <label for="start">Start time<small>Moves every step. Tap a step’s time to move it and the steps after it.</small></label>
-                <input id="start" type="datetime-local" required data-at="0">
+                <div>Start time<small>Moves every step. Tap a step’s time to move it and the steps after it.</small></div>
+                <label class="at"><span></span><input id="start" type="datetime-local" required data-at="0" aria-label="Start time"></label>
               </div>` : ''}
             <ol class="steps">
               ${v.steps.map((s, n) => `
@@ -394,7 +394,7 @@
       const paintTimes = () => inputs.forEach((el) => {
         const i = Number(el.dataset.at);
         if (el !== document.activeElement) el.value = schedule.inputValue(i);
-        if (el.previousElementSibling.tagName === 'SPAN') el.previousElementSibling.textContent = schedule.label(i);
+        el.previousElementSibling.textContent = schedule.label(i);
       });
       inputs.forEach((el) => {
         const i = Number(el.dataset.at);
@@ -405,7 +405,7 @@
           if (el.value && !schedule.fits(i, picked())) toast('That’s before the previous step');
           el.value = schedule.inputValue(i);
         });
-        if (el.id !== 'start') el.addEventListener('click', () => { try { el.showPicker(); } catch { /* opens by itself */ } });
+        el.addEventListener('click', () => { try { el.showPicker(); } catch { /* opens by itself */ } });
       });
       paintTimes();
     }
