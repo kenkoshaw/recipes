@@ -357,8 +357,8 @@
           <div class="block-body">
             ${schedule ? `
               <div class="start">
-                <label for="start">Start time<small>Every step’s time moves with it</small></label>
-                <input id="start" type="datetime-local" required>
+                <label for="start">Start time<small>Moves every step. Tap a step’s time to move it and the steps after it.</small></label>
+                <input id="start" type="datetime-local" required data-at="0">
               </div>` : ''}
             <ol class="steps">
               ${v.steps.map((s, n) => `
@@ -366,7 +366,7 @@
                   <span class="num">${n + 1}</span>
                   <div class="content">
                     <h3><span>${s.title}</span>${s.time ? `<em>${esc(s.time)}</em>` : ''}</h3>
-                    ${s.clock ? `<p class="at" data-at="${s.offset}"></p>` : ''}
+                    ${s.clock ? `<label class="at"><span></span><input type="datetime-local" required data-at="${schedule.indexOf(s)}" aria-label="Time for step ${n + 1}"></label>` : ''}
                     <div class="body">${withTimers(s.html, n)}</div>
                   </div>
                 </li>`).join('')}
@@ -390,14 +390,22 @@
     window.scrollTo(0, 0);
 
     if (schedule) {
-      const input = view.querySelector('#start');
-      const paintTimes = () => view.querySelectorAll('[data-at]').forEach((el) => { el.textContent = schedule.label(Number(el.dataset.at)); });
-      input.value = schedule.inputValue();
-      input.addEventListener('change', () => {
-        const ms = new Date(input.value).getTime();
-        if (isNaN(ms)) { input.value = schedule.inputValue(); return; }
-        schedule.set(ms);
-        paintTimes();
+      const inputs = [...view.querySelectorAll('[data-at]')];
+      const paintTimes = () => inputs.forEach((el) => {
+        const i = Number(el.dataset.at);
+        if (el !== document.activeElement) el.value = schedule.inputValue(i);
+        if (el.previousElementSibling.tagName === 'SPAN') el.previousElementSibling.textContent = schedule.label(i);
+      });
+      inputs.forEach((el) => {
+        const i = Number(el.dataset.at);
+        const picked = () => new Date(el.value).getTime();
+        // iPhone pickers report every value they scroll past, so one that doesn't fit is only refused on leaving.
+        el.addEventListener('change', () => { if (schedule.fits(i, picked())) { schedule.set(i, picked()); paintTimes(); } });
+        el.addEventListener('blur', () => {
+          if (el.value && !schedule.fits(i, picked())) toast('That’s before the previous step');
+          el.value = schedule.inputValue(i);
+        });
+        if (el.id !== 'start') el.addEventListener('click', () => { try { el.showPicker(); } catch { /* opens by itself */ } });
       });
       paintTimes();
     }
@@ -459,7 +467,7 @@
     }));
     paintTimers();
     view.querySelectorAll('[data-step]').forEach((li) => li.addEventListener('click', (e) => {
-      if (e.target.closest('a, .timer')) return;
+      if (e.target.closest('a, .timer, .at')) return;
       const n = Number(li.dataset.step);
       const done = li.classList.toggle('done');
       progress.steps = done ? [...progress.steps, n] : progress.steps.filter((x) => x !== n);
@@ -503,30 +511,39 @@
 
   // ---------- Step schedule ----------
   // For recipes whose steps carry a clock time. Starts today at the recipe's own time until one is picked.
-  // The chosen start is kept until a day after the last step, so the next bake starts fresh.
+  // Times are kept until a day after the last step, so the next bake starts fresh.
   function makeSchedule(scope, steps) {
     const timed = steps.filter((s) => s.clock);
     if (!timed.length) return null;
     const key = `start:${scope}`;
-    const lastStep = timed[timed.length - 1].offset * 60000;
-    let start = store.get(key, null);
-    if (!start || Date.now() > start + lastStep + 86400000) {
+    const from = (start) => timed.map((s) => start + s.offset * 60000);
+    const saved = store.get(key, null);
+    // Also reads the older format, which kept the start alone.
+    let times = Array.isArray(saved) ? (saved.length === timed.length ? saved : from(saved[0])) : saved && from(saved);
+    if (!times || Date.now() > times[times.length - 1] + 86400000) {
       const [h, m] = timed[0].clock.split(':').map(Number);
-      start = new Date().setHours(h, m, 0, 0);
+      times = from(new Date().setHours(h, m, 0, 0));
     }
-    const keep = () => store.set(key, start);
+    const keep = () => store.set(key, times);
     const pad = (n) => String(n).padStart(2, '0');
     const hhmm = (d) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
     return {
-      keep, // ticking a step fixes the start, so an overnight recipe doesn't move to the next day at midnight
-      set(ms) { start = ms; keep(); },
-      inputValue() {
-        const d = new Date(start);
+      keep, // ticking a step fixes the times, so an overnight recipe doesn't move to the next day at midnight
+      indexOf: (s) => timed.indexOf(s),
+      fits: (i, ms) => !isNaN(ms) && (i === 0 || ms >= times[i - 1]),
+      // Moves step i and everything after it by the same amount.
+      set(i, ms) {
+        const by = ms - times[i];
+        times = times.map((t, j) => (j < i ? t : t + by));
+        keep();
+      },
+      inputValue(i) {
+        const d = new Date(times[i]);
         return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${hhmm(d)}`;
       },
       // Weekdays, not "today": a page left open overnight stays right.
-      label(offset) {
-        const d = new Date(start + offset * 60000);
+      label(i) {
+        const d = new Date(times[i]);
         return `${d.toLocaleDateString('en-GB', { weekday: 'short' })} ${hhmm(d)}`;
       },
     };

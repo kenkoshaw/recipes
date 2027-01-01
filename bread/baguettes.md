@@ -45,57 +45,57 @@ Weigh straight into a lidded tub of about 2 litres; the dough stays in it until 
 
 ## Method (Overnight)
 
-1. **Mix the dough** · 5 min
+1. **Mix the dough** · 5 min · at 19:00
 
    Stir the dry mix bowl to combine. Add the lukewarm water (**180g**) and mix with a spatula until no dry flour is left. Scrape the dough into the centre of the tub.
 
    Put the lid on and leave at room temperature for 30 min.
 
-2. **First fold** · 30 min
+2. **First fold** · 30 min · at 19:35
 
    Fold the dough 25 times: lift an edge, fold it into the centre, turn the tub a little and repeat.
 
    Put the lid on and leave at room temperature for 30 min.
 
-3. **Second fold** · 30 min
+3. **Second fold** · 30 min · at 20:10
 
    Fold 25 times as before. Flip the dough over so the smooth side is on top.
 
    Put the lid on and leave at room temperature for 30 min.
 
-4. **Third fold, then chill** · 12 hr
+4. **Third fold, then chill** · 12 hr · at 20:45
 
    Fold 25 times as before and flip the smooth side up again.
 
    Put the lid on and leave in the fridge for 10–15 hr. The original was made with 12 hr.
 
-5. **Warm up and turn out** · 1 hr
+5. **Warm up and turn out** · 1 hr · at 08:45
 
    Take the tub out of the fridge and leave at room temperature for 1 hr.
 
    Dust the top of the dough with dusting flour (**~5g**) so it won't stick. Gently ease the dough away from the sides of the tub. Turn the tub over onto a floured surface and let the dough fall out on its own.
 
-6. **Divide and rest** · 20 min
+6. **Divide and rest** · 20 min · at 09:50
 
    Weigh the dough (about **445g**) and cut it into 2 pieces of about **220g**. Cover and rest for 20 min.
 
-7. **Shape** · 5 min
+7. **Shape** · 5 min · at 10:15
 
    Pat each piece into a rectangle with the pads of your fingers. Tap gently to spread the bubbles evenly; don't press hard with your fingertips.
 
    Fold the top third down and the bottom third up. Fold in half lengthways, seal the seam and roll to a baguette as long as your baking tray allows.
 
-8. **Final prove and heat the oven** · 35 min
+8. **Final prove and heat the oven** · 35 min · at 10:20
 
    Put the baguettes seam side down on a baking tray lined with baking paper. Leave at room temperature for 35 min.
 
    Heat the oven to 250°C as soon as the prove starts, so it is fully hot when the prove ends.
 
-9. **Score** · 2 min
+9. **Score** · 2 min · at 10:55
 
    Dust the baguettes with dusting flour (**~5g**). Score each one with a razor blade held almost flat to the dough. Put the ice cubes on the tray, beside the baguettes.
 
-10. **Bake** · 20 min
+10. **Bake** · 20 min · at 11:00
 
     Turn the oven down to 230°C. Spray the inside of the oven about 25 times with a water spray bottle. Put the tray in, spray about 10 more times and close the door.
 
@@ -202,3 +202,4 @@ Weigh straight into a lidded tub of about 2 litres.
 
 - 2026-11-09: Added from a pasted Japanese recipe. Untried. Japanese 準強力粉 (French-style bread flour, ~11% protein) swapped for 50/50 strong white bread flour and plain flour, an estimate. 強力粉 for dusting → strong white bread flour. ドライイースト 2g kept as 2g fast action yeast; a whole 7g sachet is too much for the overnight prove. Added detail the original leaves out, not from the source: the shaping folds, baking paper, oven heated at the start of the final prove instead of after it, ice count 4–5, dough weights.
 - 2026-11-09: Added a Same-day version, not from the source: yeast 2g → 4g, fridge prove replaced by 1–1½ hr at room temperature until 1.5 times the size, no warm-up step, final prove 35 → 30 min. Timings are general baking estimates, untested with this recipe.
+- 2027-01-01: Added an example clock time to each Overnight step (19:00 start, baked by about 11:20), so the app can show an adjustable schedule. Based on the existing waits plus a few minutes of handling; no quantities or waits changed.
