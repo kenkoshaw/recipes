@@ -260,6 +260,8 @@
     const scope = versions ? `${slug}~${v.name}` : slug;
     timerScope = scope;
 
+    const schedule = makeSchedule(scope, v.steps);
+
     const progressKey = `progress:${scope}`;
     const progress = store.get(progressKey, { ing: [], steps: [] });
     progress.bowls = progress.bowls || [];
@@ -353,12 +355,18 @@
         <details class="block" open>
           <summary>How to make it ${ICONS.chevron}</summary>
           <div class="block-body">
+            ${schedule ? `
+              <div class="start">
+                <label for="start">Start time<small>Every step’s time moves with it</small></label>
+                <input id="start" type="datetime-local" required>
+              </div>` : ''}
             <ol class="steps">
               ${v.steps.map((s, n) => `
                 <li class="step ${progress.steps.includes(n) ? 'done' : ''}" data-step="${n}">
                   <span class="num">${n + 1}</span>
                   <div class="content">
                     <h3><span>${s.title}</span>${s.time ? `<em>${esc(s.time)}</em>` : ''}</h3>
+                    ${s.clock ? `<p class="at" data-at="${s.offset}"></p>` : ''}
                     <div class="body">${withTimers(s.html, n)}</div>
                   </div>
                 </li>`).join('')}
@@ -380,6 +388,19 @@
       </div>`;
 
     window.scrollTo(0, 0);
+
+    if (schedule) {
+      const input = view.querySelector('#start');
+      const paintTimes = () => view.querySelectorAll('[data-at]').forEach((el) => { el.textContent = schedule.label(Number(el.dataset.at)); });
+      input.value = schedule.inputValue();
+      input.addEventListener('change', () => {
+        const ms = new Date(input.value).getTime();
+        if (isNaN(ms)) { input.value = schedule.inputValue(); return; }
+        schedule.set(ms);
+        paintTimes();
+      });
+      paintTimes();
+    }
 
     const intro = view.querySelector('#intro');
     const more = view.querySelector('#more');
@@ -442,6 +463,7 @@
       const n = Number(li.dataset.step);
       const done = li.classList.toggle('done');
       progress.steps = done ? [...progress.steps, n] : progress.steps.filter((x) => x !== n);
+      if (schedule && done) schedule.keep();
       save();
     }));
     view.querySelectorAll('[data-version]').forEach((btn) => btn.addEventListener('click', () => {
@@ -477,6 +499,37 @@
     document.body.appendChild(t);
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.remove(), 1800);
+  }
+
+  // ---------- Step schedule ----------
+  // For recipes whose steps carry a clock time. Starts today at the recipe's own time until one is picked.
+  // The chosen start is kept until a day after the last step, so the next bake starts fresh.
+  function makeSchedule(scope, steps) {
+    const timed = steps.filter((s) => s.clock);
+    if (!timed.length) return null;
+    const key = `start:${scope}`;
+    const lastStep = timed[timed.length - 1].offset * 60000;
+    let start = store.get(key, null);
+    if (!start || Date.now() > start + lastStep + 86400000) {
+      const [h, m] = timed[0].clock.split(':').map(Number);
+      start = new Date().setHours(h, m, 0, 0);
+    }
+    const keep = () => store.set(key, start);
+    const pad = (n) => String(n).padStart(2, '0');
+    const hhmm = (d) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    return {
+      keep, // ticking a step fixes the start, so an overnight recipe doesn't move to the next day at midnight
+      set(ms) { start = ms; keep(); },
+      inputValue() {
+        const d = new Date(start);
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${hhmm(d)}`;
+      },
+      // Weekdays, not "today": a page left open overnight stays right.
+      label(offset) {
+        const d = new Date(start + offset * 60000);
+        return `${d.toLocaleDateString('en-GB', { weekday: 'short' })} ${hhmm(d)}`;
+      },
+    };
   }
 
   // ---------- Step timers ----------

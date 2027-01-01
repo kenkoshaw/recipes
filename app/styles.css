@@ -177,6 +177,11 @@ input { font: inherit; color: inherit; }
 .step .content { flex: 1; min-width: 0; }
 .step h3 { margin: 7px 0 6px; font-size: 17px; font-weight: 600; display: flex; justify-content: space-between; gap: 10px; }
 .step h3 em { font-style: normal; font-weight: 400; color: var(--text-3); font-size: 14px; white-space: nowrap; padding-top: 2px; }
+.step .at { margin: 0 0 6px; color: var(--accent); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.step.done .at { opacity: .45; }
+.start { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; padding: 14px 16px; margin-bottom: 18px; border-radius: 16px; background: var(--muted-surface); font-size: 15px; }
+.start small { display: block; color: var(--text-2); font-size: 13px; margin-top: 2px; }
+.start input { height: 44px; padding: 0 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); font-size: 16px; }
 .step .timer { display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; border-radius: 7px; background: var(--muted-surface); color: var(--text); font-size: .92em; font-weight: 600; white-space: nowrap; vertical-align: baseline; font-variant-numeric: tabular-nums; }
 .step .timer svg { width: 14px; height: 14px; flex: none; }
 .step .timer.running { background: var(--accent-soft); color: var(--accent); }

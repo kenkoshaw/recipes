@@ -94,18 +94,37 @@ function bowlRefs(html, names) {
   return html.replace(re, '<span class="bowl-ref">$1</span>');
 }
 
+// A step heading may end "· at 21:00": its clock time in an example schedule. The app shifts them all from
+// the chosen start time, so each becomes minutes after the first. A time earlier than the last is the next day.
+function addOffsets(steps) {
+  let first = null;
+  let prev = 0;
+  for (const s of steps) {
+    if (!s.clock) continue;
+    const [h, m] = s.clock.split(':').map(Number);
+    let mins = h * 60 + m;
+    first ??= mins;
+    while (mins < prev) mins += 1440;
+    prev = mins;
+    s.offset = mins - first;
+  }
+  return steps;
+}
+
 function parseMethod(text, bowlNames = []) {
   const items = text.split(/^\d+\.\s+/m).slice(1);
-  return items.map((item) => {
+  return addOffsets(items.map((item) => {
     const [first, ...rest] = item.split('\n');
     const t = first.match(/^\*\*(.+?)\*\*\s*(?:·\s*(.+))?$/);
     const body = rest.map((l) => l.replace(/^ {3}/, '')).join('\n');
+    const [, time, clock] = ((t && t[2]) || '').match(/^(.*?)(?:(?:^|\s*·\s*)at (\d{1,2}:\d{2}))?\s*$/);
     return {
       title: t ? t[1] : mdInline(first),
-      time: t && t[2] ? t[2].trim() : '',
+      time: time.trim(),
+      clock,
       html: bowlRefs(md(t ? body : item), bowlNames),
     };
-  });
+  }));
 }
 
 // Minutes from a Total like "~2 hr 45 (overnight)" or "55 min"; notes after "(" or "+" are ignored.

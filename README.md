@@ -20,6 +20,7 @@ Each timer then opens Shortcuts briefly; tap the back link at the top left to re
 
 - [Baguettes](bread/baguettes.md) — Overnight (12 hr fridge) or Same-day, no-knead tub folds, ice-tray steam
 - [Burger Buns](bread/burger-buns.md) — Brioche (overnight prove option) or Fast (90 min)
+- [Butter Oat Sourdough](bread/butter-oat-sourdough.md) — butter-toasted oats, overnight rise, adjustable start time, Kenwood-kneaded
 - [Butter Rolls](bread/butter-rolls.md) — soft Japanese-style rolls, freezable
 - [Flatbread](bread/flatbread.md) — no yeast, dry-pan cooked: Soft (milk and butter, 30 min rest) or Yoghurt (no rest, bicarb)
 - [Milk Bread Cinnamon Rolls](bread/milk-bread-cinnamon-rolls.md) — tangzhong dough, cream cheese frosting, overnight option
