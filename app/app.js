@@ -154,7 +154,6 @@
         <div class="chips time-chips">${TIMES.map(([k, l]) =>
           `<button class="chip ${state.time === k ? 'active' : ''}" data-time="${k}">${k === 'any' ? '' : ICONS.clock}${l}</button>`).join('')}</div>
         <div id="results"></div>
-        <p class="app-setting">Timers also start in the iPhone Clock app: <button id="clock-pref">${clockTimers ? 'On' : 'Off'}</button></p>
       </div>`;
 
     const resultsEl = view.querySelector('#results');
@@ -205,11 +204,6 @@
       paint();
     }));
 
-    view.querySelector('#clock-pref').addEventListener('click', (e) => {
-      setClockTimers(!clockTimers);
-      e.currentTarget.textContent = clockTimers ? 'On' : 'Off';
-      toast(clockTimers ? `Needs the “${CLOCK_SHORTCUT}” shortcut` : 'Timers ring in the app only');
-    });
     view.querySelector('#theme').addEventListener('click', () => {
       setTheme(currentTheme() === 'dark' ? 'light' : 'dark');
       renderHome();
@@ -463,7 +457,7 @@
     view.querySelectorAll('[data-timer]').forEach((btn) => btn.addEventListener('click', () => {
       const n = Number(btn.dataset.timer.split(':')[0]);
       const label = `Step ${n + 1} · ${v.steps[n].title.replace(/<[^>]+>/g, '')}`;
-      toggleTimer(`${scope}:${btn.dataset.timer}`, Number(btn.dataset.secs), label, btn.dataset.idle || btn.textContent);
+      tapTimer(`${scope}:${btn.dataset.timer}`, Number(btn.dataset.secs), label, r.title);
     }));
     paintTimers();
     view.querySelectorAll('[data-step]').forEach((li) => li.addEventListener('click', (e) => {
@@ -567,70 +561,129 @@
     }));
   }
 
-  // key "slug:step" -> { end (ms epoch), label }; kept in storage so a reload doesn't lose a running timer.
+  // key "slug:step" -> { end (ms epoch), secs, label, recipe }; kept in storage so a reload doesn't lose a running timer.
   const timers = store.get('timers', {});
   const saveTimers = () => store.set('timers', timers);
-  let audio = null;
-  let ringTimer = null;
+  const isDue = (t) => t.end <= Date.now();
+  let timerScope = '';
 
-  // iOS suspends web audio whenever the app is in the background, and only a tap may restart it.
-  function unlockAudio() {
-    try {
-      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-      if (audio.state !== 'running') audio.resume();
-    } catch { /* no audio */ }
-  }
-  document.addEventListener('pointerdown', unlockAudio, { capture: true, passive: true });
+  // The alarm is one audio track: SILENCE seconds of nothing, then ALARM seconds of beeping. It plays for as
+  // long as a timer runs, positioned so the beeping starts when the next timer ends. Playing audio is what
+  // stops the phone suspending the app when it's in the background or locked.
+  const SILENCE = 300;
+  const ALARM = 60;
+  const RATE = 8000;
+  let player = null;
+  let playerStarted = false;
 
-  // A web app can't ring while it's closed, so on iPhone each timer can also start a Clock app timer
-  // through the "Recipe Timer" shortcut (setup in the README). null = not asked yet.
-  const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const CLOCK_SHORTCUT = 'Recipe Timer';
-  let clockTimers = store.get('clockTimers', null);
-  const setClockTimers = (on) => { clockTimers = on; store.set('clockTimers', on); };
-  const startClockTimer = (secs) => {
-    location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(CLOCK_SHORTCUT)}&input=text&text=${secs}`;
-  };
-
-  function askClockTimers(secs) {
-    const d = document.createElement('dialog');
-    d.className = 'timer-sheet';
-    d.innerHTML = `
-      <h2>Ring when the app is closed?</h2>
-      <p>The app can’t make a sound while it’s closed or the phone is locked. It can also start each timer in the iPhone Clock app, which rings on the lock screen.</p>
-      <p>One-time setup in the Shortcuts app: make a shortcut called <strong>${CLOCK_SHORTCUT}</strong> with one action, <strong>Start Timer</strong>, set to <em>Shortcut Input</em> seconds.</p>
-      <div class="timer-sheet-actions">
-        <button class="secondary" value="no">In the app only</button>
-        <button class="primary" value="yes">Use Clock timers</button>
-      </div>`;
-    document.body.appendChild(d);
-    d.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
-      const yes = b.value === 'yes';
-      setClockTimers(yes);
-      d.close();
-      d.remove();
-      if (yes) startClockTimer(secs);
-    }));
-    d.showModal();
-  }
-
-  function toggleTimer(key, secs, label, time) {
-    unlockAudio();
-    if (timers[key]) {
-      if (timers[key].end > Date.now() && !confirm(`Cancel the ${time} timer?${clockTimers ? ' The Clock app timer keeps running.' : ''}`)) return;
-      delete timers[key];
-      toast('Timer cancelled');
-    } else {
-      timers[key] = { end: Date.now() + secs * 1000, label };
-      toast(`Timer set for ${clockText(secs)}`);
-      if (clockTimers) startClockTimer(secs);
-      else if (clockTimers === null && IOS) askClockTimers(secs);
+  function alarmTrack() {
+    const samples = new Uint8Array((SILENCE + ALARM) * RATE).fill(128);
+    for (let i = 0; i < ALARM * RATE; i++) {
+      const t = (i / RATE) % 1.5; // three beeps, then a pause
+      if (t >= 0.75 || t % 0.25 >= 0.17) continue;
+      const fade = Math.min(1, (t % 0.25) / 0.005, (0.17 - (t % 0.25)) / 0.005);
+      const wave = Math.sin(2 * Math.PI * 1000 * t) + 0.5 * Math.sin(2 * Math.PI * 3000 * t);
+      samples[SILENCE * RATE + i] = 128 + Math.round(127 * fade * Math.max(-1, Math.min(1, wave)));
     }
+    const head = new DataView(new ArrayBuffer(44));
+    const text = (at, str) => [...str].forEach((c, i) => head.setUint8(at + i, c.charCodeAt(0)));
+    text(0, 'RIFF'); head.setUint32(4, 36 + samples.length, true); text(8, 'WAVEfmt ');
+    head.setUint32(16, 16, true); head.setUint16(20, 1, true); head.setUint16(22, 1, true);
+    head.setUint32(24, RATE, true); head.setUint32(28, RATE, true); head.setUint16(32, 1, true); head.setUint16(34, 8, true);
+    text(36, 'data'); head.setUint32(40, samples.length, true);
+    return URL.createObjectURL(new Blob([head, samples], { type: 'audio/wav' }));
+  }
+
+  // "playback" audio isn't muted by the iPhone's ring/silent switch (Safari 17+).
+  function setAudioSession(type) {
+    try { if (navigator.audioSession) navigator.audioSession.type = type; } catch { /* unsupported */ }
+  }
+
+  function playAlarmTrack() {
+    if (!player) {
+      player = new Audio(alarmTrack());
+      player.addEventListener('ended', syncAlarm);
+    }
+    setAudioSession('playback');
+    syncPosition();
+    player.play().then(() => { playerStarted = true; }).catch(() => { /* needs a tap first */ });
+  }
+
+  // Seeks only when the track has drifted, so normal playback runs into the beeping by itself.
+  function syncPosition() {
+    const left = (Math.min(...Object.values(timers).map((t) => t.end)) - Date.now()) / 1000;
+    const at = player.currentTime;
+    if (left <= 0) {
+      if (at < SILENCE || at > SILENCE + ALARM - 3) player.currentTime = SILENCE;
+    } else if (left < SILENCE - 5) {
+      if (Math.abs(at - (SILENCE - left)) > 1) player.currentTime = SILENCE - left;
+    } else if (at > 5) player.currentTime = 0;
+  }
+
+  function syncAlarm() {
+    const all = Object.values(timers);
+    if (!all.length) {
+      if (player && !player.paused) { player.pause(); setAudioSession('auto'); }
+      playerStarted = false;
+      return;
+    }
+    // Before the alarm, leave a paused track alone: another app's audio may have taken over.
+    if (all.some(isDue)) {
+      if (!player || player.paused) playAlarmTrack(); else syncPosition();
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    } else if (player && !player.paused) syncPosition();
+  }
+
+  // After a reload the browser needs a tap before it allows sound, so the first tap restarts the track.
+  ['touchend', 'click'].forEach((type) => document.addEventListener(type, (e) => {
+    if (playerStarted || !Object.keys(timers).length || e.target.closest('.timer-dock')) return;
+    playAlarmTrack();
+  }, { capture: true, passive: true }));
+
+  // The lock screen shows the next timer; its pause button stops the alarm.
+  function showOnLockScreen() {
+    if (!('mediaSession' in navigator)) return;
+    const next = Object.values(timers).sort((a, b) => a.end - b.end)[0];
+    try {
+      navigator.mediaSession.metadata = next ? new MediaMetadata({
+        title: isDue(next) ? 'Time’s up' : 'Timer',
+        artist: next.label,
+        album: next.recipe || 'Recipes',
+        artwork: [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }],
+      }) : null;
+      navigator.mediaSession.setActionHandler('play', () => player && player.play());
+      navigator.mediaSession.setActionHandler('pause', stopDue);
+      if (next && next.secs) {
+        const left = Math.max(0, (next.end - Date.now()) / 1000);
+        navigator.mediaSession.setPositionState({ duration: next.secs, position: Math.max(0, next.secs - left), playbackRate: 1 });
+      }
+    } catch { /* unsupported */ }
+  }
+
+  function removeTimers(keys) {
+    keys.forEach((k) => delete timers[k]);
     saveTimers();
     tickTimers();
   }
+  const stopDue = () => removeTimers(Object.keys(timers).filter((k) => isDue(timers[k])));
 
-  let timerScope = '';
+  // Tapping a running timer asks on the button itself; a second tap within 3 seconds cancels it.
+  let cancelling = null;
+  function tapTimer(key, secs, label, recipe) {
+    const t = timers[key];
+    if (t && !isDue(t) && cancelling !== key) {
+      cancelling = key;
+      setTimeout(() => { if (cancelling === key) { cancelling = null; paintTimers(); } }, 3000);
+      paintTimers();
+      return;
+    }
+    cancelling = null;
+    if (t) { removeTimers([key]); return; }
+    timers[key] = { end: Date.now() + secs * 1000, secs, label, recipe };
+    saveTimers();
+    playAlarmTrack();
+    tickTimers();
+  }
 
   function clockText(secs) {
     const h = Math.floor(secs / 3600);
@@ -638,70 +691,58 @@
     const s = String(secs % 60).padStart(2, '0');
     return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
   }
+  const secsLeft = (t) => Math.ceil((t.end - Date.now()) / 1000);
 
   function paintTimers() {
-    const r = currentRoute();
-    if (r.name !== 'recipe') return;
+    if (currentRoute().name !== 'recipe') return;
     view.querySelectorAll('[data-timer]').forEach((btn) => {
-      const t = timers[`${timerScope}:${btn.dataset.timer}`];
-      const left = t ? Math.max(0, Math.ceil((t.end - Date.now()) / 1000)) : 0;
-      btn.classList.toggle('running', !!t && left > 0);
-      btn.classList.toggle('finished', !!t && left === 0);
-      if (!btn.dataset.idle) btn.dataset.idle = btn.querySelector('span').textContent;
-      btn.querySelector('span').textContent = !t ? btn.dataset.idle : left ? clockText(left) : 'Done';
+      const key = `${timerScope}:${btn.dataset.timer}`;
+      const t = timers[key];
+      const text = btn.querySelector('span');
+      if (!btn.dataset.idle) btn.dataset.idle = text.textContent;
+      btn.classList.toggle('running', !!t && !isDue(t));
+      btn.classList.toggle('finished', !!t && isDue(t));
+      text.textContent = !t ? btn.dataset.idle : isDue(t) ? 'Done' : cancelling === key ? 'Cancel?' : clockText(secsLeft(t));
+    });
+  }
+
+  // Every timer stays visible at the bottom of the app, on any page, until it's stopped.
+  const dock = document.createElement('div');
+  dock.className = 'timer-dock';
+  dock.hidden = true;
+  document.body.appendChild(dock);
+  dock.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-stop]');
+    if (btn) removeTimers([btn.dataset.stop]);
+  });
+
+  let dockState = '';
+  function paintDock() {
+    const list = Object.entries(timers).sort(([, a], [, b]) => a.end - b.end);
+    const now = JSON.stringify(list.map(([k, t]) => [k, t.end, isDue(t)]));
+    if (now !== dockState) {
+      dockState = now;
+      dock.hidden = !list.length;
+      dock.innerHTML = list.map(([k, t]) => `
+        <div class="timer-row ${isDue(t) ? 'due' : ''}" ${isDue(t) ? 'role="alert"' : ''}>
+          <a href="#/r/${esc(k.split(/[~:]/)[0])}"><strong>${isDue(t) ? 'Time’s up' : esc(t.label)}</strong><small>${esc(isDue(t) ? t.label : t.recipe || '')}</small></a>
+          <span class="timer-left" aria-hidden="true"></span>
+          <button data-stop="${esc(k)}" aria-label="${isDue(t) ? 'Stop alarm' : 'Cancel timer'}: ${esc(t.label)}">${isDue(t) ? 'Stop' : ICONS.close}</button>
+        </div>`).join('');
+      document.documentElement.style.setProperty('--dock-h', `${dock.offsetHeight}px`);
+      document.title = list.some(([, t]) => isDue(t)) ? 'Time’s up' : 'Recipes';
+      showOnLockScreen();
+    }
+    dock.querySelectorAll('.timer-left').forEach((el, i) => {
+      const left = secsLeft(list[i][1]);
+      el.textContent = left > 0 ? clockText(left) : `+${clockText(-left)}`;
     });
   }
 
   function tickTimers() {
     paintTimers();
-    const due = Object.entries(timers).filter(([, t]) => t.end <= Date.now());
-    if (due.length) ring(due); else stopRing();
-  }
-
-  function beep() {
-    if (!audio) return;
-    if (audio.state !== 'running') audio.resume();
-    [0, 0.25, 0.5].forEach((at) => {
-      const o = audio.createOscillator();
-      const g = audio.createGain();
-      o.frequency.value = 880;
-      g.gain.setValueAtTime(0.7, audio.currentTime + at);
-      g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + at + 0.2);
-      o.connect(g).connect(audio.destination);
-      o.start(audio.currentTime + at);
-      o.stop(audio.currentTime + at + 0.2);
-    });
-    if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
-  }
-
-  function ring(due) {
-    let bar = document.querySelector('.timer-alert');
-    if (!bar) {
-      bar = document.createElement('div');
-      bar.className = 'timer-alert';
-      bar.setAttribute('role', 'alert');
-      document.body.appendChild(bar);
-      bar.addEventListener('click', () => {
-        Object.keys(timers).forEach((k) => { if (timers[k].end <= Date.now()) delete timers[k]; });
-        saveTimers();
-        tickTimers();
-      });
-    }
-    const html = `${ICONS.clock}<div><strong>Time’s up</strong>${due.map(([, t]) => `<small>${esc(t.label)}</small>`).join('')}</div><button>Dismiss</button>`;
-    if (bar.dataset.html !== html) { bar.dataset.html = html; bar.innerHTML = html; }
-    if (!ringTimer) {
-      // "playback" audio isn't muted by the iPhone's ring/silent switch (Safari 17+).
-      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* unsupported */ }
-      beep();
-      ringTimer = setInterval(beep, 3000);
-    }
-  }
-
-  function stopRing() {
-    document.querySelectorAll('.timer-alert').forEach((b) => b.remove());
-    if (ringTimer) { try { if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch { /* unsupported */ } }
-    clearInterval(ringTimer);
-    ringTimer = null;
+    paintDock();
+    syncAlarm();
   }
 
   setInterval(tickTimers, 1000);
@@ -747,6 +788,23 @@
       window.scrollTo(0, lastRoute && lastRoute.name === 'recipe' ? state.homeScroll : 0);
     }
     lastRoute = r;
+    savePage();
+  }
+
+  // The home-screen app always launches at "./", so remember the page and return to it.
+  function savePage() {
+    store.set('lastPage', { hash: location.hash || '#/', y: window.scrollY, query: state.query, time: state.time });
+  }
+
+  // Photos above the saved spot push it down as they load, so scroll again after each one.
+  function restoreScroll(y) {
+    let active = true;
+    const stop = () => { active = false; };
+    const go = () => { if (active) window.scrollTo(0, y); };
+    ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach((type) => window.addEventListener(type, stop, { once: true, passive: true }));
+    setTimeout(stop, 2000);
+    view.querySelectorAll('img').forEach((img) => { if (!img.complete) img.addEventListener('load', go, { once: true }); });
+    go();
   }
 
   async function load() {
@@ -766,8 +824,15 @@
       if (favourites.delete(a)) favourites.add(r.slug);
     }
     store.set('favourites', [...favourites]);
+    const last = store.get('lastPage', null);
+    if (last && !location.hash) history.replaceState(null, '', last.hash);
+    const returning = last && last.hash === location.hash;
+    if (returning) { state.query = last.query; state.time = last.time; }
     window.addEventListener('hashchange', route);
     route();
+    if (returning) restoreScroll(last.y);
+    window.addEventListener('pagehide', savePage);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) savePage(); });
   }
 
   if ('serviceWorker' in navigator) {
@@ -779,8 +844,8 @@
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (reloaded || !hadController) return;
       reloaded = true;
-      // Only reload silently if not mid-recipe; otherwise the new version shows next launch.
-      if (currentRoute().name !== 'recipe') location.reload();
+      // Only reload silently if not mid-recipe and no timer is running; otherwise the new version shows next launch.
+      if (currentRoute().name !== 'recipe' && !Object.keys(timers).length) location.reload();
     });
   }
 

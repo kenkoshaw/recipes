@@ -192,22 +192,6 @@ input { font: inherit; color: inherit; }
 .step .timer svg { width: 14px; height: 14px; flex: none; }
 .step .timer.running { background: var(--accent-soft); color: var(--accent); }
 .step .timer.finished { background: var(--accent); color: #fff; }
-.timer-alert { position: fixed; left: 16px; right: 16px; max-width: 480px; margin: 0 auto; top: calc(var(--safe-top) + 12px); display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: var(--accent); color: #fff; box-shadow: var(--shadow); z-index: 30; cursor: pointer; }
-.timer-alert > svg { width: 26px; height: 26px; flex: none; }
-.timer-alert div { flex: 1; min-width: 0; }
-.timer-alert strong { display: block; font-size: 16px; }
-.timer-alert small { display: block; font-size: 14px; opacity: .9; }
-.timer-alert button { padding: 6px 12px; border-radius: 10px; background: rgba(255,255,255,.22); font-weight: 600; }
-.timer-sheet { width: min(440px, calc(100% - 32px)); margin: auto; padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
-.timer-sheet::backdrop { background: rgba(0,0,0,.4); }
-.timer-sheet h2 { margin: 0 0 8px; font-size: 19px; }
-.timer-sheet p { margin: 0 0 10px; color: var(--text-2); line-height: 1.45; }
-.timer-sheet-actions { display: flex; gap: 10px; margin-top: 16px; }
-.timer-sheet-actions button { flex: 1; padding: 12px; border-radius: 12px; font-weight: 600; }
-.timer-sheet-actions .primary { background: var(--accent); color: #fff; }
-.timer-sheet-actions .secondary { background: var(--muted-surface); }
-.app-setting { margin: 28px 0 8px; text-align: center; font-size: 14px; color: var(--text-2); }
-.app-setting button { color: var(--accent); font-weight: 600; text-decoration: underline; }
 .step .body { color: var(--text-2); font-size: 16px; line-height: 1.6; }
 .step .body p { margin: 0 0 8px; }
 .step .body strong { color: var(--text); font-weight: 600; }
@@ -280,6 +264,22 @@ body.recipe-open #view { padding-bottom: calc(var(--safe-bottom) + 24px); }
 
 .toast { position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + 16px); transform: translateX(-50%); background: var(--dark); color: var(--on-dark); padding: 10px 16px; border-radius: 12px; font-size: 14px; z-index: 20; }
 
+/* ---------- Timer dock ---------- */
+.timer-dock { position: fixed; left: 0; right: 0; bottom: var(--tabbar-h); max-height: 40vh; overflow-y: auto; background: var(--surface); border-top: 1px solid var(--border); z-index: 9; }
+body.recipe-open .timer-dock { bottom: 0; padding-bottom: var(--safe-bottom); }
+.timer-dock:not([hidden]) ~ .toast { margin-bottom: var(--dock-h); }
+body:has(.timer-dock:not([hidden])) { padding-bottom: var(--dock-h); }
+.timer-row { display: flex; align-items: center; gap: 12px; max-width: 640px; margin: 0 auto; padding: 8px 12px 8px 20px; }
+.timer-row a { flex: 1; min-width: 0; }
+.timer-row strong, .timer-row small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.timer-row strong { font-size: 15px; font-weight: 600; }
+.timer-row small { font-size: 13px; color: var(--text-2); }
+.timer-left { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.timer-row button { min-width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; font-weight: 600; }
+.timer-row.due { max-width: none; background: var(--accent); color: #fff; }
+.timer-row.due small { color: inherit; }
+.timer-row.due button { padding: 0 18px; background: #fff; color: #17171a; }
+
 /* ---------- Desktop ---------- */
 @media (min-width: 900px) {
   :root { --header-h: 72px; }
@@ -322,4 +322,5 @@ body.recipe-open #view { padding-bottom: calc(var(--safe-bottom) + 24px); }
   .step .body img:nth-of-type(2n) { margin-right: 0; }
   .glass:hover { background: rgba(20,20,22,.45); }
   .toast { bottom: 32px; }
+  .timer-dock, body.recipe-open .timer-dock { left: auto; right: 24px; bottom: 24px; width: 380px; padding: 0; border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); }
 }

@@ -4,13 +4,12 @@ Recipe web app: https://kenkoshaw.github.io/recipes/
 
 ### Timers on iPhone
 
-Tap a time in a method step to start a timer. The countdown stays right after you leave the app, but a web app can't make a sound while it's closed or the phone is locked. To get an alarm on the lock screen, the app can also start each timer in the iPhone Clock app through a shortcut:
+Tap a time in a method step to start a timer. Running timers stay at the bottom of the app on every page, and the alarm repeats until you tap **Stop**. To cancel one early, tap its ✕, or tap the time in the step twice.
 
-1. In the Shortcuts app, make a new shortcut called **Recipe Timer**.
-2. Add one action, **Start Timer**, and set its duration to **Shortcut Input** seconds.
-3. In the recipe app, answer **Use Clock timers** the first time you start a timer, or turn it on at the bottom of the home page.
+The alarm is built to ring while the phone is locked or you're in another app too: the app plays a silent track until the timer ends. That has two effects:
 
-Each timer then opens Shortcuts briefly; tap the back link at the top left to return. Cancelling a timer in the app doesn't cancel the Clock timer.
+- Starting a timer pauses music or a podcast. If you start it playing again, the alarm may only ring once you're back in the app.
+- Swiping the app closed stops the alarm. The timer itself is kept, and shows as finished when you reopen the app.
 
 ## Index
 
